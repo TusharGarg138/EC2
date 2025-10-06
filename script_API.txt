@@ -1,0 +1,26 @@
+import requests
+URL of the local flask app's predict endpoint
+url = 'https://www.google.com/search?q=http://127.0.0.1:5000/predict'
+
+Sample data to send for prediction
+Corresponds to 'reading score' and 'writing score'
+data = {'reading_score': '90', 'writing_score': '88'}
+
+Send POST request
+try:
+response = requests.post(url, data=data)
+
+# The response from a form post will be the full HTML page.
+# We are just checking for a successful status code.
+
+if response.status_code == 200:
+print("Request successful. Check the web page for the prediction.")
+
+# print(response.text) 
+
+# Uncomment to see the full HTML response
+else:
+print(f"Request failed with status code: {response.status_code}")
+
+except requests.exceptions.ConnectionError as e:
+print(f"Connection Error: Please ensure the Flask app is running. Details: {e}")
