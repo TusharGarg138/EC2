@@ -6,7 +6,7 @@ import pickle
 app = Flask(__name__)
 
 # Load the pickle model
-model = pickle.load(open("E:\prediction_hours\model.pkl", "rb"))
+model = pickle.load(open("model.pkl", "rb"))
 
 @app.route("/")
 def home():
@@ -36,3 +36,4 @@ def predict():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
